@@ -1,13 +1,39 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import API from "../api/axios";
+import DashboardCards from "./DashboardCards";
 
 const Summary = () => {
+  const [summary, setSummary] = useState({
+    totalInvestment: 0,
+    currentValue: 0,
+    profit: 0,
+    profitPercent: 0,
+    availableBalance: 0,
+    totalHoldings: 0,
+  });
+
+  useEffect(() => {
+    const fetchSummary = async () => {
+      try {
+        const res = await API.get("/dashboard/summary");
+        setSummary(res.data.summary);
+      } catch (err) {
+        console.log(err.response?.data || err.message);
+      }
+    };
+
+    fetchSummary();
+  }, []);
+
   return (
     <>
       <div className="username">
         <h6>Hi, User!</h6>
+        <DashboardCards summary={summary} />
         <hr className="divider" />
       </div>
 
+      {/* Equity */}
       <div className="section">
         <span>
           <p>Equity</p>
@@ -15,46 +41,55 @@ const Summary = () => {
 
         <div className="data">
           <div className="first">
-            <h3>3.74k</h3>
-            <p>Margin available</p>
+            <h3>₹{summary.availableBalance.toFixed(2)}</h3>
+            <p>Available Balance</p>
           </div>
+
           <hr />
 
           <div className="second">
             <p>
-              Margins used <span>0</span>{" "}
+              Portfolio Value <span>₹{summary.currentValue.toFixed(2)}</span>
             </p>
+
             <p>
-              Opening balance <span>3.74k</span>{" "}
+              Investment <span>₹{summary.totalInvestment.toFixed(2)}</span>
             </p>
           </div>
         </div>
+
         <hr className="divider" />
       </div>
 
+      {/* Holdings */}
       <div className="section">
         <span>
-          <p>Holdings (13)</p>
+          <p>Holdings ({summary.totalHoldings})</p>
         </span>
 
         <div className="data">
           <div className="first">
-            <h3 className="profit">
-              1.55k <small>+5.20%</small>{" "}
+            <h3 className={summary.profit >= 0 ? "profit" : "loss"}>
+              ₹{summary.profit.toFixed(2)}
+              <small> ({summary.profitPercent}%)</small>
             </h3>
-            <p>P&L</p>
+
+            <p>Total P&amp;L</p>
           </div>
+
           <hr />
 
           <div className="second">
             <p>
-              Current Value <span>31.43k</span>{" "}
+              Current Value <span>₹{summary.currentValue.toFixed(2)}</span>
             </p>
+
             <p>
-              Investment <span>29.88k</span>{" "}
+              Investment <span>₹{summary.totalInvestment.toFixed(2)}</span>
             </p>
           </div>
         </div>
+
         <hr className="divider" />
       </div>
     </>
