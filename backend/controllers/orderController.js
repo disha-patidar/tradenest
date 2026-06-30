@@ -69,9 +69,17 @@ const buyStock = async (req, res) => {
 };
 const getOrders = async (req, res) => {
   try {
-    const orders = await OrdersModel.find({
+    const limit = Number(req.query.limit) || 0;
+
+    let query = OrdersModel.find({
       userId: req.user.id,
     }).sort({ createdAt: -1 });
+
+    if (limit > 0) {
+      query = query.limit(limit);
+    }
+
+    const orders = await query;
 
     res.status(200).json({
       success: true,

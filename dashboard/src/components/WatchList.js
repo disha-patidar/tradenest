@@ -1,11 +1,9 @@
-import React, { useState, useContext } from "react";
-
-
+import React, { useState, useContext, useEffect } from "react";
 
 import GeneralContext from "./GeneralContext";
 
 import { Tooltip, Grow } from "@mui/material";
-
+import { getQuote } from "../api/market";
 import {
   BarChartOutlined,
   KeyboardArrowDown,
@@ -19,6 +17,30 @@ import { DoughnutChart } from "./DoughnoutChart";
 const labels = watchlist.map((subArray) => subArray["name"]);
 
 const WatchList = () => {
+  const [livePrices, setLivePrices] = useState({});
+  useEffect(() => {
+    const fetchPrices = async () => {
+      const prices = {};
+
+      for (const stock of watchlist) {
+        try {
+          const data = await getQuote(stock.symbol);
+
+          prices[stock.symbol] = data;
+        } catch (err) {
+          console.log(err);
+        }
+      }
+
+      setLivePrices(prices);
+    };
+
+    fetchPrices();
+
+    const interval = setInterval(fetchPrices, 15000);
+
+    return () => clearInterval(interval);
+  }, []);
   const data = {
     labels,
     datasets: [

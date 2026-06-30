@@ -14,6 +14,7 @@ const holdingRoutes = require("./routes/holdingRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const fundRoutes = require("./routes/fundRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const marketRoutes = require("./routes/marketRoutes");
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
@@ -35,7 +36,7 @@ app.get("/allPositions", async (req, res) => {
 app.use("/api/orders", orderRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
-
+app.use("/api/market", marketRoutes);
 app.use("/api/funds", fundRoutes);
 app.use("/api/holdings", holdingRoutes);
 app.listen(PORT, () => {

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import API from "../api/axios";
 import DashboardCards from "./DashboardCards";
-
+import RecentOrders from "./RecentOrders";
 const Summary = () => {
   const [summary, setSummary] = useState({
     totalInvestment: 0,
@@ -30,6 +30,7 @@ const Summary = () => {
       <div className="username">
         <h6>Hi, User!</h6>
         <DashboardCards summary={summary} />
+        <RecentOrders />
         <hr className="divider" />
       </div>
 
