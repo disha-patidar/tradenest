@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:3002/api",
+  baseURL: "https://tradenest-42fk.onrender.com/api",
 });
 
 API.interceptors.request.use((config) => {
