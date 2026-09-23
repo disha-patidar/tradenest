@@ -1,70 +1,148 @@
-# Getting Started with Create React App
+# TradeNest – Stock Trading Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+TradeNest is a full-stack stock trading platform inspired by modern trading applications. It provides an interactive interface for exploring stock market data, visualizing price movements, and managing user interactions.
 
-## Available Scripts
+The application is built using the MERN stack and Dockerized to simplify application setup and deployment.
 
-In the project directory, you can run:
+## 🚀 Features
 
-### `npm start`
+- **User Authentication:** Secure user authentication using JWT.
+- **Role-Based Access:** Role-based authorization for managing access to application features.
+- **Stock Market Data:** Fetches stock market data using the Twelve Data API.
+- **Interactive Charts:** Visualizes stock price movements using Chart.js.
+- **Responsive UI:** User interface designed using React.js, Tailwind CSS, and Material UI.
+- **Full-Stack Architecture:** Separate frontend and backend for better code organization.
+- **Dockerized Application:** Containerized application for a consistent development and execution environment.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🛠️ Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Category         | Technologies                        |
+| ---------------- | ----------------------------------- |
+| Frontend         | React.js, Tailwind CSS, Material UI |
+| Backend          | Node.js, Express.js                 |
+| Database         | MongoDB                             |
+| Authentication   | JSON Web Tokens (JWT)               |
+| Charts           | Chart.js                            |
+| Stock Market API | Twelve Data API                     |
+| Containerization | Docker, Docker Compose              |
 
-### `npm test`
+## 📁 Project Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```text
+TradeNest/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── Dockerfile
+│   └── package.json
+│
+├── backend/
+│   ├── routes/
+│   ├── models/
+│   ├── controllers/
+│   ├── Dockerfile
+│   └── package.json
+│
+├── docker-compose.yml
+├── .dockerignore
+├── .env.example
+└── README.md
+```
 
-### `npm run build`
+_Note: The directory structure may vary depending on the actual project implementation._
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## ⚙️ Getting Started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Ensure that the following tools are installed:
 
-### `npm run eject`
+- [Docker](https://www.docker.com/)
+- Docker Compose
+- Git (optional, for cloning the repository)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 1. Clone the Repository
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Navigate to the project directory:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+cd TradeNest
+```
 
-## Learn More
+### 2. Configure Environment Variables
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Create the required environment configuration files based on your backend and frontend setup.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Example backend environment variables:
 
-### Code Splitting
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+TWELVE_DATA_API_KEY=your_twelve_data_api_key
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Add any additional environment variables required by your application.
 
-### Analyzing the Bundle Size
+**Important:** Never commit actual API keys, database credentials, or JWT secrets to a public repository.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 3. Run the Application Using Docker
 
-### Making a Progressive Web App
+Build and start the application containers:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+docker compose up --build
+```
 
-### Advanced Configuration
+To run the containers in the background:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+docker compose up --build -d
+```
 
-### Deployment
+To stop the application:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+```bash
+docker compose down
+```
 
-### `npm run build` fails to minify
+Make sure the environment variables and port mappings match your `docker-compose.yml` configuration.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 4. Access the Application
+
+Once the containers are running, open the configured frontend URL in your browser.
+
+Example:
+
+```text
+http://localhost:3000
+```
+
+The actual URL and port depend on your Docker configuration.
+
+## 🔐 Security
+
+- JWT-based authentication and authorization.
+- Environment variables for sensitive configuration.
+- Role-based access control.
+- API keys and credentials excluded from version control.
+
+## 🎯 Project Objective
+
+The objective of TradeNest is to develop a full-stack stock trading platform while gaining practical experience in frontend development, backend API development, database integration, authentication, third-party API integration, and Docker-based containerization.
+
+## 👩‍💻 Author
+
+**Disha Patidar**
+
+B.Tech – Information Technology
+Shri Govindram Seksaria Institute of Technology and Science (SGSITS), Indore
+
+## 📌 Note
+
+TradeNest is a learning and development project. Stock market data availability depends on the configured API provider and its subscription limits. The application should not be considered a live brokerage or financial advisory platform unless those capabilities are specifically implemented.
